@@ -1,0 +1,30 @@
+@model Walgreens.Models.Prescription
+
+@{
+    ViewData["Title"] = "Confirm Delete";
+}
+
+<h2>Confirm Delete</h2>
+
+<div class="alert alert-warning">
+    <p>Are you sure you want to delete the following prescription?</p>
+    <dl class="row">
+        <dt class="col-sm-3">Medication</dt>
+        <dd class="col-sm-9">@Model.MedicationName</dd>
+
+        <dt class="col-sm-3">Fill Status</dt>
+        <dd class="col-sm-9">@Model.FillStatus</dd>
+
+        <dt class="col-sm-3">Cost</dt>
+        <dd class="col-sm-9">@Model.Cost.ToString("C")</dd>
+
+        <dt class="col-sm-3">Request Time</dt>
+        <dd class="col-sm-9">@Model.RequestTime.ToString("MM/dd/yyyy HH:mm")</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="PrescriptionId" />
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,38 @@
+﻿@model IEnumerable<Walgreens.Models.Prescription>
+
+@{
+    ViewData["Title"] = "Prescription List";
+}
+
+<h2>Prescription List</h2>
+
+<p>
+    <a asp-controller="Prescription" asp-action="Add" class="btn btn-primary">Add Prescription</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Medication Name</th>
+            <th>Fill Status</th>
+            <th>Cost</th>
+            <th>Request Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>@item.MedicationName</td>
+        <td>@item.FillStatus</td>
+        <td>@item.Cost.ToString("C")</td>
+        <td>@item.RequestTime.ToString("MM/dd/yyyy HH:mm")</td>
+        <td>
+            <a asp-controller="Prescription" asp-action="Edit" asp-route-id="@item.PrescriptionId" asp-route-slug="@item.Slug" class="btn btn-sm btn-warning">Edit</a>
+            <a asp-controller="Prescription" asp-action="Delete" asp-route-id="@item.PrescriptionId" asp-route-slug="@item.Slug" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

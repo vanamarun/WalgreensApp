@@ -1,0 +1,49 @@
+@model Walgreens.Models.Prescription
+
+@{
+    var isEdit = Model != null && Model.PrescriptionId != 0;
+    ViewData["Title"] = isEdit ? "Edit Prescription" : "Add Prescription";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@(isEdit ? "Edit" : "Add")" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input asp-for="PrescriptionId" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="MedicationName" class="form-label"></label>
+        <input asp-for="MedicationName" class="form-control" />
+        <span asp-validation-for="MedicationName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FillStatus" class="form-label"></label>
+        <select asp-for="FillStatus" class="form-select">
+            <option value="New">New</option>
+            <option value="Filled">Filled</option>
+            <option value="Pending">Pending</option>
+        </select>
+        <span asp-validation-for="FillStatus" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Cost" class="form-label"></label>
+        <input asp-for="Cost" class="form-control" />
+        <span asp-validation-for="Cost" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RequestTime" class="form-label"></label>
+        <input asp-for="RequestTime" class="form-control" readonly />
+        <small class="form-text text-muted">Request time is set when created, not updated on edit.</small>
+    </div>
+
+    <button type="submit" class="btn btn-success">@(isEdit ? "Save" : "Create")</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
